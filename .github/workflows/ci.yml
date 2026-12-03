@@ -22,3 +22,5 @@ jobs:
         run: cargo +1.85.0 check --offline --locked --lib
       - name: Run demo
         run: cargo +1.85.0 run --offline --locked --example meaning
+      - name: Run registry demo
+        run: cargo +1.85.0 run --offline --locked --example registry
