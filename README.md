@@ -19,7 +19,7 @@ A structurally valid tag does not prove meaning, source identity, data integrity
 
 ## Research plan
 
-See [Operation LOGOS](docs/LOGOS.md) for scope, ecosystem boundaries and comparative benchmarks. R0.1 is an intentionally small prototype. No upstream integrations, VM, hardware execution or performance advantage are claimed.
+See [Operation LOGOS](docs/LOGOS.md) for scope, ecosystem boundaries and comparative benchmarks. R0.1 is an intentionally small prototype. No upstream integrations, hardware execution or performance advantage are claimed.
 
 ## R0.2: Semantic Registry
 
@@ -45,3 +45,18 @@ cargo run --offline --locked --example relations
 
 See [relational contract](docs/RELATIONS_R03.md). IDs are stable only within a graph lifetime;
 there is no durable storage, authenticated evidence, cross-graph identity, or VM.
+
+## R0.4: Semantic Virtual Machine
+
+An eight-register typed interpreter with eleven instructions, bounded straight-line
+programs and explicit fuel. All graph and register writes are staged; only a
+successful final HALT commits the snapshot. The interpreter delegates quantity
+and relation checks to R0.2/R0.3. No native code, bytecode loader, host calls or
+external effects are supported.
+
+```sh
+cargo run --offline --locked --example vm
+```
+
+See [VM contract](docs/VM_R04.md). In-memory transactional execution is not
+crash-safe persistence, an authenticated receipt, or an authorization system.
