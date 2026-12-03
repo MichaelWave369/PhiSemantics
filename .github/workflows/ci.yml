@@ -24,3 +24,5 @@ jobs:
         run: cargo +1.85.0 run --offline --locked --example meaning
       - name: Run registry demo
         run: cargo +1.85.0 run --offline --locked --example registry
+      - name: Run relational demo
+        run: cargo +1.85.0 run --offline --locked --example relations

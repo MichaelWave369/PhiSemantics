@@ -5,6 +5,7 @@
 //! Tags are declarations, not authentication, truth or action authority.
 
 pub mod registry;
+pub mod relations;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(u8)]
