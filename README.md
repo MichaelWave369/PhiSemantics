@@ -30,3 +30,18 @@ cargo run --offline --locked --example registry
 ```
 
 See [registry contract](docs/REGISTRY_R02.md). Built-in keys are local experimental identifiers; labels are not evidence of physical measurements or authorization.
+
+## R0.3: Relational Architecture
+
+A bounded, append-only quantity graph with immutable graph-local object IDs,
+typed directed conversion edges, symmetric equivalence/difference claims, and
+opaque evidence references. Model-computed equality stays separate from claims.
+Opposing or refuted same-dimension claims remain visible. Explicit conversion
+paths are checked edge by edge and end to end. No graph search or implicit inference.
+
+```sh
+cargo run --offline --locked --example relations
+```
+
+See [relational contract](docs/RELATIONS_R03.md). IDs are stable only within a graph lifetime;
+there is no durable storage, authenticated evidence, cross-graph identity, or VM.
