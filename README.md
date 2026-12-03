@@ -19,4 +19,14 @@ A structurally valid tag does not prove meaning, source identity, data integrity
 
 ## Research plan
 
-See [Operation LOGOS](docs/LOGOS.md) for scope, ecosystem boundaries and comparative benchmarks. R0.1 is an intentionally small prototype. No upstream integrations, VM, schema registry, hardware execution or performance advantage are claimed.
+See [Operation LOGOS](docs/LOGOS.md) for scope, ecosystem boundaries and comparative benchmarks. R0.1 is an intentionally small prototype. No upstream integrations, VM, hardware execution or performance advantage are claimed.
+
+## R0.2: Semantic Registry
+
+Five immutable built-in schema keys (metre, centimetre, millimetre, second, millisecond), each revision 1. Quantities are signed integer counts. Equality uses exact dimensional comparison; addition requires identical schema keys; explicit conversion refuses rounding, overflow and incompatible dimensions. The original Atom wire remains unchanged.
+
+```sh
+cargo run --offline --locked --example registry
+```
+
+See [registry contract](docs/REGISTRY_R02.md). Built-in keys are local experimental identifiers; labels are not evidence of physical measurements or authorization.

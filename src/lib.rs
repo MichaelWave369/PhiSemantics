@@ -4,6 +4,8 @@
 //! LOGOS R0.1: one-byte payloads with explicit, validated interpretations.
 //! Tags are declarations, not authentication, truth or action authority.
 
+pub mod registry;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(u8)]
 pub enum Kind {
