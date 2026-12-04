@@ -30,6 +30,8 @@ jobs:
         run: cargo +1.85.0 run --offline --locked --example vm
       - name: Run intent demo
         run: cargo +1.85.0 run --offline --locked --example intent
+      - name: Run living demo
+        run: cargo +1.85.0 run --offline --locked --example living
   vibe-witness:
     runs-on: ubuntu-latest
     steps:
@@ -46,3 +48,25 @@ jobs:
         run: rustup toolchain install 1.85.0 --profile minimal
       - name: Execute pinned Vibe witness
         run: python3 scripts/vibe_witness.py upstream-vibe
+  living-witness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: MichaelWave369/PhiGenesis
+          ref: 8f53e37389cd82c50fff6378840dff06a130d379
+          path: upstream-genesis
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: MichaelWave369/PhiMemory9
+          ref: d6e5ab1bead458d9af37636d2e81782bf4314276
+          path: upstream-memory
+          persist-credentials: false
+      - name: Install Rust 1.85
+        run: rustup toolchain install 1.85.0 --profile minimal
+      - name: Execute pinned living information witness
+        run: python3 scripts/living_witness.py upstream-genesis upstream-memory

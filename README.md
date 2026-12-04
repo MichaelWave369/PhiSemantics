@@ -77,3 +77,16 @@ See [intent bridge contract](docs/INTENT_R05.md). CI additionally exports the
 fixture using a pinned Vibe checkout and checks its native artifact. This
 does not establish arbitrary source semantics, authentication, full f64
 identity, PhiThon integration or action authority.
+
+## R0.6: Living Information
+
+Independent bounded F31 affine relation codec and executor. A pinned
+PhiGenesis/PhiMemory9 CI witness learns and composes synthetic relations,
+persists through the actual MemoryEngine API, recovers in a separate process
+and compares Rust execution to an independent finite oracle. See
+[contract and boundaries](docs/LIVING_R06.md). Not general learning, production
+memory integration or authenticated provenance.
+
+```sh
+cargo run --offline --locked --example living
+```
