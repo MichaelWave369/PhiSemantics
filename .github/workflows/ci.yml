@@ -26,3 +26,5 @@ jobs:
         run: cargo +1.85.0 run --offline --locked --example registry
       - name: Run relational demo
         run: cargo +1.85.0 run --offline --locked --example relations
+      - name: Run VM demo
+        run: cargo +1.85.0 run --offline --locked --example vm
