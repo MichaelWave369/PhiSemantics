@@ -1,0 +1,10 @@
+intent BridgeIdentity:
+  goal: "Return inputs unchanged."
+  inputs:
+    distance: number
+    elapsed: number
+  outputs:
+    elapsed: number
+    distance: number
+
+emit rust

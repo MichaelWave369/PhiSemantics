@@ -28,3 +28,21 @@ jobs:
         run: cargo +1.85.0 run --offline --locked --example relations
       - name: Run VM demo
         run: cargo +1.85.0 run --offline --locked --example vm
+      - name: Run intent demo
+        run: cargo +1.85.0 run --offline --locked --example intent
+  vibe-witness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: MichaelWave369/Vibe
+          ref: b5a0829b5eb13f342be4c8bfeb4d72213831c237
+          path: upstream-vibe
+          persist-credentials: false
+      - name: Install Rust 1.85
+        run: rustup toolchain install 1.85.0 --profile minimal
+      - name: Execute pinned Vibe witness
+        run: python3 scripts/vibe_witness.py upstream-vibe
