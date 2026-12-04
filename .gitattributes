@@ -1,0 +1,2 @@
+fixtures/*.contract text eol=lf
+fixtures/*.vibe text eol=lf

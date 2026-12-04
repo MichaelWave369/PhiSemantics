@@ -60,3 +60,20 @@ cargo run --offline --locked --example vm
 
 See [VM contract](docs/VM_R04.md). In-memory transactional execution is not
 crash-safe persistence, an authenticated receipt, or an authorization system.
+
+## R0.5: Vibe Intent Bridge (bounded identity subset)
+
+Parses Vibe's native contract v1 numeric identity projection, binds explicit
+registered units to finite exactly representable integer f64 inputs, lowers
+to VM literals, independently checks candidate instructions and verifies
+actual output values and schema keys in declared output order. Rejects other
+types, fractions, negative zero, nonfinite values and out-of-domain numbers.
+
+```sh
+cargo run --offline --locked --example intent
+```
+
+See [intent bridge contract](docs/INTENT_R05.md). CI additionally exports the
+fixture using a pinned Vibe checkout and checks its native artifact. This
+does not establish arbitrary source semantics, authentication, full f64
+identity, PhiThon integration or action authority.

@@ -1,0 +1,7 @@
+vibe-native-contract-v1
+function	bridge_identity
+goal	identity
+input	distance	number
+input	elapsed	number
+output	elapsed	number
+output	distance	number
