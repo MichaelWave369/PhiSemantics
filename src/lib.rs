@@ -8,6 +8,7 @@ pub mod registry;
 pub mod relations;
 pub mod vm;
 pub mod intent;
+pub mod living;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(u8)]
